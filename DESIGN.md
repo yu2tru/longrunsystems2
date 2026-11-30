@@ -1,260 +1,242 @@
 ---
 name: Long Run Systems
-description: A one-person studio's site, lettered like a well-kept work van.
+description: A one-person studio's site, drawn like a Gulf Coast nautical chart.
 colors:
-  cobalt: "#1638a8"
-  marigold: "#f2b705"
-  ink: "#10204a"
-  ink-soft: "#3d4a6b"
-  enamel: "#f6f6f2"
-  white: "#ffffff"
-  cobalt-mist: "#d9e0f7"
-  footer-mist: "#c9d1ea"
-  rule: "rgba(16, 32, 74, 0.18)"
-  rule-on-cobalt: "rgba(255, 255, 255, 0.28)"
-  ok-green: "#1f8f55"
+  chart-ink: "#14181f"
+  slate-ink: "#3c4654"
+  faded-ink: "#55606e"
+  deep-water: "#ffffff"
+  shoal: "#d4e9f3"
+  land-buff: "#f3e4a8"
+  contour: "#4f86aa"
+  water-ink: "#1d5f86"
+  aid-magenta: "#a3125f"
+  aid-magenta-dark: "#7c0c48"
+  hairline: "rgba(20, 24, 31, 0.16)"
+  signal-red: "#b3261e"
 typography:
   display:
-    fontFamily: "Big Shoulders Display, Oswald, Arial Narrow, sans-serif"
-    fontSize: "clamp(3.4rem, 9.6vw, 9.25rem)"
-    fontWeight: 900
-    lineHeight: 0.88
-    letterSpacing: "0.004em"
+    fontFamily: "Schibsted Grotesk, Helvetica Neue, Arial, sans-serif"
+    fontSize: "clamp(2.45rem, 1.4rem + 4.6vw, 5.4rem)"
+    fontWeight: 820
+    lineHeight: 0.98
+    letterSpacing: "-0.04em"
   headline:
-    fontFamily: "Big Shoulders Display, Oswald, Arial Narrow, sans-serif"
-    fontSize: "clamp(2.6rem, 5.6vw, 5rem)"
-    fontWeight: 900
-    lineHeight: 0.88
-    letterSpacing: "0.004em"
-  livery:
-    fontFamily: "Big Shoulders Display, Oswald, Arial Narrow, sans-serif"
-    fontSize: "clamp(1.5rem, 2.9vw, 2.75rem)"
-    fontWeight: 800
-    lineHeight: 1
-    letterSpacing: "0.03em"
-  figure:
-    fontFamily: "Big Shoulders Display, Oswald, Arial Narrow, sans-serif"
-    fontSize: "clamp(3rem, 7vw, 6.25rem)"
-    fontWeight: 900
-    lineHeight: 0.9
-    letterSpacing: "0.01em"
-    fontFeature: "tnum"
+    fontFamily: "Schibsted Grotesk, Helvetica Neue, Arial, sans-serif"
+    fontSize: "clamp(1.9rem, 1.3rem + 2.6vw, 3.2rem)"
+    fontWeight: 780
+    lineHeight: 1.05
+    letterSpacing: "-0.03em"
   title:
-    fontFamily: "Public Sans, system-ui, sans-serif"
-    fontSize: "1.1875rem"
-    fontWeight: 700
-    lineHeight: 1.3
-    letterSpacing: "-0.01em"
-  lede:
-    fontFamily: "Public Sans, system-ui, sans-serif"
-    fontSize: "clamp(1.125rem, 1.6vw, 1.3125rem)"
-    fontWeight: 400
-    lineHeight: 1.5
+    fontFamily: "Schibsted Grotesk, Helvetica Neue, Arial, sans-serif"
+    fontSize: "1.25rem"
+    fontWeight: 720
+    lineHeight: 1.25
+    letterSpacing: "-0.015em"
   body:
-    fontFamily: "Public Sans, system-ui, sans-serif"
+    fontFamily: "Schibsted Grotesk, Helvetica Neue, Arial, sans-serif"
     fontSize: "1.0625rem"
     fontWeight: 400
     lineHeight: 1.6
+    fontFeature: "lnum"
+  lede:
+    fontFamily: "Schibsted Grotesk, Helvetica Neue, Arial, sans-serif"
+    fontSize: "1.25rem"
+    fontWeight: 400
+    lineHeight: 1.5
   label:
-    fontFamily: "Public Sans, system-ui, sans-serif"
-    fontSize: "0.9375rem"
-    fontWeight: 700
-    lineHeight: 1.3
+    fontFamily: "Schibsted Grotesk, Helvetica Neue, Arial, sans-serif"
+    fontSize: "0.8125rem"
+    fontWeight: 760
+    lineHeight: 1.2
+    letterSpacing: "0.06em"
+  chart-note:
+    fontFamily: "Spectral, Georgia, Times New Roman, serif"
+    fontSize: "1.0625rem"
+    fontWeight: 400
+    lineHeight: 1.35
 rounded:
   none: "0px"
-  phone-object: "50px"
 spacing:
-  gutter: "clamp(20px, 4vw, 48px)"
-  section: "clamp(80px, 10vw, 136px)"
-  head-gap: "clamp(40px, 5vw, 64px)"
-  header: "68px"
-  container: "1240px"
+  gutter: "clamp(16px, 4vw, 48px)"
+  section: "clamp(64px, 9vw, 128px)"
+  row: "20px"
+  wrap: "1240px"
+  header: "60px"
 components:
   button-primary:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.white}"
-    typography: "{typography.label}"
+    backgroundColor: "{colors.aid-magenta}"
+    textColor: "{colors.deep-water}"
     rounded: "{rounded.none}"
-    padding: "0 26px"
+    padding: "14px 24px"
     height: "52px"
   button-primary-hover:
-    backgroundColor: "{colors.cobalt}"
-    textColor: "{colors.white}"
-  button-on-cobalt:
-    backgroundColor: "{colors.marigold}"
-    textColor: "{colors.ink}"
+    backgroundColor: "{colors.aid-magenta-dark}"
+    textColor: "{colors.deep-water}"
+  nav-cta:
+    backgroundColor: "{colors.aid-magenta}"
+    textColor: "{colors.deep-water}"
     rounded: "{rounded.none}"
-    padding: "0 26px"
-    height: "52px"
-  button-on-cobalt-hover:
-    backgroundColor: "{colors.white}"
-    textColor: "{colors.ink}"
-  livery-stripe:
-    backgroundColor: "{colors.cobalt}"
-    textColor: "{colors.white}"
-    typography: "{typography.livery}"
-  livery-link-current:
-    textColor: "{colors.marigold}"
-  door-number:
-    textColor: "{colors.cobalt}"
-    typography: "{typography.figure}"
-  input-field:
-    backgroundColor: "{colors.white}"
-    textColor: "{colors.ink}"
+    padding: "8px 14px"
+  input-text:
+    backgroundColor: "{colors.deep-water}"
+    textColor: "{colors.chart-ink}"
     rounded: "{rounded.none}"
-    padding: "13px 14px"
-    height: "52px"
-  site-footer:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.footer-mist}"
-    padding: "40px 0"
+    padding: "12px 14px"
+    height: "50px"
+  chart-title:
+    backgroundColor: "{colors.deep-water}"
+    textColor: "{colors.chart-ink}"
+    rounded: "{rounded.none}"
+    padding: "10px 14px 9px"
+  footer:
+    backgroundColor: "{colors.chart-ink}"
+    textColor: "{colors.deep-water}"
+    padding: "56px 0 40px"
 ---
 
 # Design System: Long Run Systems
 
 ## Overview
 
-**Creative North Star: "Service Van Livery"**
+**Creative North Star: "The Local Chart"**
 
-The site is lettered like a well-kept work van: the name, the four services and the phone number painted onto an enamel white panel in sign-painter condensed capitals, legible from across the street. One full-bleed cobalt stripe with a marigold pinstripe under it carries the services on every page, and its baseline becomes the grid: every section heading hangs off a heavy rule, the same rule the stripe draws.
+The site is drawn like a Gulf Coast nautical chart. White is deep water, shoal blue and land buff are the only region fields, chart ink sets the type and the neatlines, and chart magenta, the ink a real chart reserves for aids to navigation, is held for actions and live state. Every page reads as a sheet from the same chart series: ruled rows instead of cards, framed insets instead of floating images, legend rows for services and a tide table for prices.
 
-Content sits on the open panel, divided by rules, never in boxes. Depth is absent by design: the panel is flat paint, and the only rounded, shadowed thing on the site is the phone in the receptionist demo, because it is a real object set on the panel. Whole sections swap from enamel to cobalt the way a van alternates body colour and livery; the same parts work on both because they read surface tokens, not fixed colours.
+Density is calm and reference-like. Sections alternate white, shoal and land grounds at full bleed; inside them content sits on thin and heavy rules the way a chart margin or legend does. Depth comes from double neatline frames, not shadow. The only motion on load is the studio light on the hero chart flashing its characteristic.
 
-The rejected look is explicit: no SaaS hero (headline, subline and button over a gradient with a card row below), no dark-mode "AI company" glow. It should read hand-lettered and specific, never a template.
+The system rejects the dark "AI company" hero and the cream-and-serif studio look. It also carries the owner's standing bans: no glows, no text set inside boxes or cards, no numbered step sections, no background textures.
 
 **Key Characteristics:**
-- Enamel panel, one cobalt livery stripe, one marigold pinstripe.
-- Condensed 800/900 capitals for anything lettered; Public Sans for anything read.
-- Hard edges and zero radius everywhere except the phone object.
-- Rules (3px heavy, 1px hairline) do all the dividing; nothing is boxed.
-- Phone numbers lettered at door scale as tap-to-call.
-- One motion moment per page: the headline wipes in on load.
+- White deep-water ground with shoal blue and land buff as full-bleed section fields.
+- One grotesque (Schibsted Grotesk) for all set type; Spectral italic only for water names and chart notes.
+- Square corners on everything the studio draws.
+- Double neatline frames on charts and photo insets.
+- Content organized as ruled rows: heavy 2px rule on top, 1px rules between.
+- Magenta only on actions and live state.
 
 ## Colors
 
-A three-colour livery (cobalt, marigold, ink) painted on enamel, with tints only where a colour has to sit on cobalt.
+A printed-chart palette: one ink, two region tints, a contour blue, and a single aid-to-navigation magenta.
 
 ### Primary
-- **Livery Cobalt** (cobalt): the stripe, band sections, the drawer, door-scale phone numbers on enamel, button hover, focus rings on enamel, the agent's chat bubbles. On a cobalt surface it becomes the background and every token swaps.
+- **Aid Magenta** (`aid-magenta`): primary buttons, the header contact button, the magenta underline on text links and legend service links, the active-page nav underline, focus rings, text selection, the flashing studio light, live dots (demo number, missed calls, call events) and lead-table flags. **Aid Magenta Dark** (`aid-magenta-dark`) is its hover and pressed state.
 
 ### Secondary
-- **Pinstripe Marigold** (marigold): the 7px pinstripe under the stripe and over the footer, link underlines, the current service in the stripe, the tone colour on cobalt, buttons on cobalt, list ticks and progress marks in the demos. Never a fill for large areas and never body text on enamel.
+- **Contour Blue** (`contour`): drawn lines on the charts (depth contours) and the automated rows of the receptionist coverage strip.
+- **Water Ink** (`water-ink`): Spectral italic chart notes and water names, and the pill labels on the sample business listing.
 
 ### Neutral
-- **Navy Ink** (ink): all text and headings on enamel, the primary button, the footer ground, the heavy 3px rules on enamel.
-- **Soft Ink** (ink-soft): secondary copy on enamel (ledes, explanations, notes).
-- **Enamel Panel** (enamel): the page ground and header.
-- **Paint White** (white): text on cobalt and ink, input fields, the phone screen.
-- **Cobalt Mist** (cobalt-mist): secondary copy on cobalt.
-- **Footer Mist** (footer-mist): body text on the ink footer.
-- **Hairline** (rule / rule-on-cobalt): 1px dividers between list rows, ledger columns and accordion items.
-- **Run Green** (ok-green): the live status dot on Examples only.
+- **Chart Ink** (`chart-ink`): all headings and body type, neatlines, heavy rules, the header rule, the call-transcript reply bubble, and the footer ground.
+- **Slate Ink** (`slate-ink`): ledes, secondary copy, captions, table terms, inactive nav links.
+- **Faded Ink** (`faded-ink`): tertiary metadata only (dates, previews, placeholders, URLs in sample results).
+- **Deep Water** (`deep-water`): page ground, chart sea, frame and inset backgrounds, text on magenta and ink.
+- **Shoal** (`shoal`) and **Land Buff** (`land-buff`): full-bleed section grounds, alternated; also the shoal and land fields inside the charts.
+- **Hairline** (`hairline`): light dividers inside lists, tables and the inbox. The heavy rule is solid chart ink.
+- **Signal Red** (`signal-red`): form errors and invalid fields, and the "stale" or scrawled marks inside before-state sample objects. Never decorative.
 
 ### Named Rules
-**The Surface Swap Rule.** Components never hard-code a colour; they read the surface tokens (background, foreground, soft foreground, rule, strong rule, tone, focus). A cobalt section redefines them: foreground goes white, soft goes Cobalt Mist, tone and focus go marigold, buttons go marigold on ink. If a part needs its own colour on cobalt, the swap is incomplete.
+**The Aid-to-Navigation Rule.** Magenta marks something you can act on or something live. If it is neither a link, a button, a focus state nor a live signal, it is ink or contour blue.
 
-**The One Pinstripe Rule.** Marigold is a line, not a field: pinstripes, underlines, ticks, marks, the current-item highlight, and buttons only on cobalt.
+**The Two Fields Rule.** Shoal and land buff are the only tints. They fill whole sections edge to edge; they are never used to box a block of text inside a section.
 
 ## Typography
 
-**Display Font:** Big Shoulders Display (with Oswald, Arial Narrow)
-**Body Font:** Public Sans (with system-ui, Segoe UI, Roboto)
+**Display Font:** Schibsted Grotesk (with Helvetica Neue, Arial)
+**Body Font:** Schibsted Grotesk (with Helvetica Neue, Arial)
+**Label/Mono Font:** Spectral italic (with Georgia) for chart notes only
 
-**Character:** Sign-painter condensed capitals do the lettering a van would carry: headings, services, prices, phone numbers. Public Sans does the reading: plain, sturdy, unshowy.
+**Character:** Chart lettering: a tight, heavy grotesque for every word the studio says, and a quiet italic serif for the names of water and the small notes a cartographer writes beside a feature. Figures are lining throughout.
 
 ### Hierarchy
-- **Display** (900, clamp(3.4rem, 9.6vw, 9.25rem), 0.88, uppercase): one per page, the hero headline. Home runs it unbounded across the panel; other heroes cap it near 12-13ch.
-- **Headline** (900, clamp(2.6rem, 5.6vw, 5rem), 0.88, uppercase): section headings, always sitting on a heavy rule. Showcase and contact headings scale up to about 6-6.5rem.
-- **Livery** (800, clamp(1.5rem, 2.9vw, 2.75rem), 0.03em, uppercase): the service names and phone number inside the stripe; also the drawer links (2rem).
-- **Figure** (900, clamp(3rem, 7vw, 6.25rem), 0.9, tabular): door-scale phone numbers, plan prices (up to 5.75rem), the deposit figure.
-- **Title** (700, 1.1875rem, 1.3): h3 in Public Sans, accordion triggers. Lead items in a ruled list may be lettered in the display face instead.
-- **Lede** (400, clamp(1.125rem, 1.6vw, 1.3125rem), 1.5, max 34em): the paragraph under a heading.
-- **Body** (400, 1.0625rem, 1.6, max 65ch).
-- **Label** (600-700, 0.9375rem): nav links, field labels, form notes.
+- **Display** (820, `clamp(2.45rem, 1.4rem + 4.6vw, 5.4rem)`, 0.98): page H1 only, held to about 11 to 13 characters per line.
+- **Headline** (780, `clamp(1.9rem, 1.3rem + 2.6vw, 3.2rem)`, 1.05): section H2.
+- **Title** (720, 1.25rem, 1.25): H3, legend problems, FAQ questions, ruled-row leads. A medium step (`clamp(1.375rem, 1.1rem + 1vw, 1.75rem)`) titles work items and carries plan prices.
+- **Body** (400, 1.0625rem, 1.6): running copy, measured at 65ch or less; ledes step up to 1.25rem at 1.5 in slate ink.
+- **Label** (760, 0.8125rem, 0.04 to 0.08em, uppercase): table heads, chart title names, inbox head. Reserved for data furniture, never set above a headline.
+- **Chart note** (Spectral italic 400/500, about 0.875 to 1.0625rem): water names on maps, photo captions, chart-title subtitles, footer coordinates.
 
 ### Named Rules
-**The Lettered Or Read Rule.** If a van would paint it (a heading, a service name, a price, a phone number), it is condensed capitals. If you read it in sentences, it is Public Sans in sentence case. Nothing in between: no small tracked uppercase labels.
+**The One Hand Rule.** Every sentence is Schibsted Grotesk. Spectral italic appears only where a chart would letter water or a margin note; it is never a headline or a quote face.
 
-**The Door Scale Rule.** A phone number is lettered at figure size, tabular, as a tap-to-call link, never as a small line in body text.
+**The Tide Table Rule.** Prices sit in one size inside a ruled table; rank comes from weight (800 for the price), not from size jumps or colored badges.
 
 ## Layout
 
-One centred container (max 1240px) with a fluid gutter (clamp(20px, 4vw, 48px)); sections are full-bleed grounds with generous vertical padding (clamp(80px, 10vw, 136px), 0.75x snug, 1.15x roomy). The header is a 68px sticky enamel bar with a 1px rule.
+A centered sheet, max 1240px plus a fluid gutter (`clamp(16px, 4vw, 48px)`). Sections pad vertically at `clamp(64px, 9vw, 128px)` and alternate white, shoal and land grounds at full bleed. The header is a slim 60px bar closed by a 1px ink rule; below 1120px the nav collapses behind a square outlined Menu button into a ruled vertical list.
 
-Every section heading sits on a full-width 3px rule with 18px above the type; the first block after it starts clamp(40px, 5vw, 64px) below. On desktop, two-column splits run asymmetric (5fr/6fr or 4fr/7fr): heading or copy holds the left, a ruled list or the service visual runs the right. Service heroes split lettering left and the working demo right from 960px; below that the demo is dropped from the hero.
+The working grid is an asymmetric split: one column on phones, then about 4:7 (sticky heading left, content right) from 960px, with even and 7:5 variants. The home hero sets copy left and a framed chart right from 900px, the chart bleeding into the section's bottom rule; on phones the chart drops below and is cropped into the fold.
 
-Staging borrows the van: the hero foot is the cab door (lede and action left, phone number at door scale right), home showcases are side panels (one service each, alternating enamel and cobalt), Automation and Lead Scraper share one split panel of a cobalt leaf and an enamel leaf from 1100px, and Contact is the rear doors (two leaves with a 3px seam between them).
-
-Breakpoints observed: 420, 600, 720, 760, 900, 960, 1020, 1100px. The stripe stacks its services into a two-column grid below 760px; the nav collapses to a cobalt drawer below 1020px.
-
-### Named Rules
-**The Stripe Baseline Rule.** The stripe's bottom edge is the page's grid line. Section heads, ledgers, ruled lists, the accordion and the contact seam all hang off a heavy rule in the strong-rule colour. A new section starts on a rule, not on whitespace alone.
+Lists, prices, features, FAQs and platforms all share one row grammar: a 2px ink rule on top, 1px rules between rows, about 20px of vertical padding per row. Every grid defaults to `minmax(0, 1fr)` so wide content scrolls inside its container (tables, the sample spreadsheet) instead of widening the page.
 
 ## Elevation & Depth
 
-Flat. There are no shadows, glows or layers on the panel; depth is conveyed only by switching ground (enamel, cobalt, ink) and by rule weight. The single exception is the receptionist phone, which carries a real-object shadow because it is an object placed on the panel, not part of the paint.
-
-### Shadow Vocabulary
-- **Phone object** (`box-shadow: 0 0 0 2px #26304d, 0 30px 50px -22px rgba(0,0,0,0.35), 0 60px 100px -40px rgba(0,0,0,0.3)`): the receptionist phone mockup only.
+Flat. The studio's own surfaces carry no blur shadow at any state. Depth comes from framing: a 2px ink border with a 6 to 7px white mat and a 1px inner neatline, and from overlap (the sample listing over the map, the about photo lifted into the section above).
 
 ### Named Rules
-**The Flat Paint Rule.** Nothing on the panel glows or floats. No box-shadow, text-shadow, blur or gradient ground on any surface or text; only a physical object depicted in a demo may cast a shadow.
+**The Neatline Rule.** If something needs to stand off the page, frame it with a neatline; never lift it with a shadow or a glow.
 
 ## Shapes
 
-Square corners throughout (0px): buttons, inputs, the stripe, sections, the drawer. Rounding exists only inside depicted objects: the phone (50px body, 41px screen), its chat bubbles, the automation demo's text message, status dots, and a 2px edge on gallery screenshots. The recurring forms are bars and rules: the 7px marigold pinstripe, 3px heavy rules, 1px hairlines, a 12x3px marigold tick before ledger items, and a notched marigold flag on lead tags.
+Square corners for everything the studio draws: buttons, inputs, frames, tables, chips, the menu button. Line weight carries hierarchy: 2px ink for frames and the top of a ruled list, 1.5px for inputs and the menu button, 1px ink for inner neatlines and table heads, hairline for row dividers. Bullets are drawn marks (a rotated ink check, a magenta diamond flag, a magenta dot for live), never glyphs.
+
+Rounded corners appear only inside depictions of someone else's interface: the phone object and its screenshots, chat bubbles in the sample call, search and listing pills. They show the customer's world; they do not leak into the studio's own chrome.
 
 ## Components
 
 ### Buttons
-Plain painted blocks.
-- **Shape:** square (0px), 52px tall, 26px side padding, Public Sans 700 at 1rem.
-- **Primary:** ink block with white text on enamel; hover goes cobalt (0.2s colour transition).
-- **On cobalt:** marigold block with ink text; hover goes white.
-- **Quiet link (secondary action):** bold text with a 3px marigold underline offset 7px; on hover the underline tucks up to 4px. It sits beside the button, never as a second outlined button.
-- **Focus:** 3px solid outline in the focus token (cobalt on enamel, marigold on cobalt), 3px offset.
+- **Shape:** square (0px).
+- **Primary:** aid magenta with white 720-weight text at 1.0625rem, 14px 24px padding, 52px minimum height, optional 18px inline arrow icon. One per view as the main action.
+- **Hover / Focus:** background darkens to aid magenta dark over 0.2s; pressed nudges down 1px; focus is a 3px magenta outline at 3px offset.
+- **Text link:** ink text, 680 weight, 2px magenta underline; turns magenta on hover. Used for the demo line beside the primary button.
+- **Arrow link:** 700 weight, 2px ink bottom border with a 16px arrow that slides 3px on hover; border and text turn magenta.
+
+### Chips (labels)
+- **Style:** sample and stock labels are 0.6875rem, 700, uppercase, 0.06em tracking, ink on white with a 1px border, square. They exist to label demo content honestly ("Sample call", "Stock photo"), not to introduce sections.
 
 ### Cards / Containers
-There are none. What were cards are ruled columns: each point hangs off a 2px rule with 20px above its title, no fill, no border around the text. Six-item sets become a two-column ruled table; four-item sets lead with one large lettered item and stack the other three beside it.
-
-### Price Ledger
-Plans sit in columns under a 3px rule, divided by 1px vertical hairlines, no boxes. The price is lettered at figure size in the tone colour with the unit in Public Sans beside it. Feature lists are hairline-separated rows with a marigold tick. On Websites, the deposit is a lettered commit point under its own heavy rule.
+- **Corner Style:** square.
+- **Background:** white on any ground.
+- **Shadow Strategy:** none (see Elevation & Depth).
+- **Border:** chart frame and photo inset take a 2px ink border, a white mat and (for charts) a 1px inner neatline; sample objects (listing, inbox, lead table, social account, spreadsheet, search result) take a 1 to 1.5px ink border.
+- **Internal Padding:** 6 to 7px mat on frames; 18px 20px on sample objects.
 
 ### Inputs / Fields
-- **Style:** white field, square, 52px min height, 13px 14px padding, transparent sides with a 2px ink bottom rule (marigold on cobalt).
-- **Hover:** bottom rule goes cobalt.
-- **Focus:** 3px outline in the focus token, 2px offset, cobalt bottom rule.
-- **Status:** sent and error notes turn bold in the foreground colour; error adds a marigold underline.
+- **Style:** white, 1.5px ink border, square, 12px 14px padding, 50px minimum height, 1.0625rem text, magenta caret. Labels sit above in 700 weight; "optional" in 400 slate.
+- **Focus:** border turns magenta with a 3px magenta outline.
+- **Error / Disabled:** invalid fields take a signal-red border; error notes are signal red at 700; a submitting button drops to 60% opacity.
 
 ### Navigation
-- **Header:** wordmark lettered at 1.625rem 900; links in Public Sans 600 at 0.9375rem, 44px targets. Hover shows a faint 3px underline; the current page carries a marigold one. The last link (Contact) is a small ink block that hovers cobalt.
-- **Mobile:** a three-bar toggle opens a cobalt drawer from the right with a marigold top edge; links are lettered at 2rem with white hairlines between them, the current one marigold, and a full-width marigold button at the foot.
+- **Desktop:** 0.9375rem, 560 weight, slate ink; hover goes to ink with a 2px ink underline; the current page carries a 2px magenta underline. The last item is a magenta contact button.
+- **Mobile (under 1120px):** a square, 1.5px-outlined Menu button (44px tall) opens a full-width panel of 1.125rem links separated by hairlines, with the contact button below.
+- **Footer:** chart-ink ground, white links, two-column link list, coordinates in Spectral italic.
 
-### Accordion (FAQ)
-Under a 3px rule, items divided by hairlines. Triggers are Public Sans 700 at 1.1875rem with a two-bar plus/minus in the tone colour; the panel opens by animating its grid row (0.35s).
+### Chart Frame (signature)
+A double-neatline frame (2px outer, 1px inner, 7px mat) around an inline SVG chart drawn from real land data: shoal and land fields, contour-blue depth lines, uppercase spaced place names in ink with a halo of the ground color, water names in Spectral italic water ink, lat/long ticks, and the studio light in magenta flashing one short pulse every 4s (off under reduced motion). A square title cartouche sits bottom right: an uppercase label name over a Spectral italic note.
 
-### Livery Stripe (signature)
-A full-bleed cobalt band with a 7px marigold pinstripe beneath, the four services lettered inside as links (and the phone number in marigold on inner pages). On home it sticks under the header, slims to 56px once stuck, dims the other names to 72% white, and marks the service you are reading in marigold, the new name wiping in left to right as it arrives. On phones, stuck, it shows only the current service.
+### Legend Rows (signature)
+Services listed as identical rows: a 36 to 44px drawn chart symbol, the customer's problem at title size, and the service name as a magenta-underlined link with an arrow, pinned right from 760px. A 2px ink rule tops the list.
 
-### Service Demos (signature)
-The services shown working on the panel: the receptionist phone on a time-stamped call, the curved site gallery, the automation run (four stops on one rail with a marigold dash travelling between them), and the lead list filling row by row under a search line whose rule fills marigold. They play only while in view and hold a finished frame under reduced motion.
+### Tide Table (signature)
+Prices in a ruled table: uppercase label heads over a 2px ink rule, group rows under a 1px ink rule, the price in 800 weight, terms in slate. Under 700px each row restacks into a two-column grid with terms below.
+
+### Leader-Line Callouts
+From 1100px, notes beside a sample transcript attach to it with a 30px ink leader line ending in a 7px ink dot, the way a chart labels a feature.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** hang every section heading off a 3px rule in the strong-rule colour.
-- **Do** letter headings, services, prices and phone numbers in Big Shoulders Display 800/900 capitals, and set everything read in Public Sans.
-- **Do** letter phone numbers at door scale as tap-to-call links.
-- **Do** build parts on the surface tokens so they work unchanged on enamel and on a cobalt band.
-- **Do** keep marigold to lines, underlines, ticks, the current item and buttons on cobalt.
-- **Do** keep motion to one headline wipe on load (left to right, 0.8s, cubic-bezier(0.65, 0, 0.35, 1)) plus the stripe's name wipe as each service becomes current, and drop both under reduced motion.
+- **Do** fill whole sections with shoal (#d4e9f3) or land buff (#f3e4a8) and alternate them with white.
+- **Do** set every list of services, problems, features, prices or FAQs as ruled rows: 2px ink on top, 1px rules between.
+- **Do** frame charts and photos in a 2px ink neatline with a white mat, and give every photo the same frame and caption line.
+- **Do** keep magenta (#a3125f) for actions, focus and live signals only.
+- **Do** use Spectral italic for water names, captions and chart notes, and Schibsted Grotesk for everything else.
+- **Do** label demo content honestly with a square sample or stock label.
 
 ### Don't:
-- **Don't** use glows of any kind: no box-shadow, text-shadow, blur halo or radial light on the panel, text or buttons.
-- **Don't** put text inside boxes or cards: no filled tiles, bordered panels or rounded containers around copy. Divide with rules on the open panel.
-- **Don't** build numbered step sections: no step numbers, no 01/02/03, no track with marks. A sequence is lettered as one line with prose under it.
-- **Don't** use background textures: no grain, noise, paper, patterns or gradient grounds.
-- **Don't** add scroll reveals: content does not fade, slide or wipe in as you scroll. Things are simply there; only the service demos play while in view.
-- **Don't** round corners or cast shadows on anything except a depicted physical object (the phone and its contents).
-- **Don't** add small tracked uppercase labels or kickers above headings.
-- **Don't** fall back to the SaaS hero (headline, subline and button over a gradient with a card row) or a dark "AI company" look.
+- **Don't** use glows, blur shadows, background textures, or numbered step sections.
+- **Don't** set text inside boxed cards or card grids; use ruled rows.
+- **Don't** round the corners of the studio's own buttons, inputs, frames or tables. Rounding belongs only to depicted third-party UI.
+- **Don't** set uppercase labels above headlines as section introductions.
+- **Don't** use a dark hero or a cream-and-serif page.
+- **Don't** add a second accent color or use magenta as decoration.
