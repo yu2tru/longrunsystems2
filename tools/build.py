@@ -74,14 +74,14 @@ def chart_svg(geo, labels, light=None, pins=(), title_id="chart", desc=""):
         parts.append(f'<path d="M0 {y}h{18 if major else 9}" stroke="#14181f" stroke-width="1.4"/>')
         if major:
             d, m = divmod(mins, 60)
-            parts.append(f'<text x="24" y="{y + 6}" class="map-water" font-size="19">{d}°{m:02d}′N</text>')
+            parts.append(f'<text x="24" y="{y + 6}" class="map-water map-tick" font-size="19">{d}°{m:02d}′N</text>')
     for lon, x in geo["lon"]:
         mins = round(-lon * 60)
         major = mins % 5 == 0
         parts.append(f'<path d="M{x} 0v{18 if major else 9}" stroke="#14181f" stroke-width="1.4"/>')
         if major and x < vw - 140:
             d, m = divmod(mins, 60)
-            parts.append(f'<text x="{x + 6}" y="38" class="map-water" font-size="19">{d}°{m:02d}′W</text>')
+            parts.append(f'<text x="{x + 6}" y="38" class="map-water map-tick" font-size="19">{d}°{m:02d}′W</text>')
     for lab in labels:
         cls, txt, x, y, size = lab[:5]
         rot = f' transform="rotate({lab[5]} {x} {y})"' if len(lab) > 5 else ""
@@ -105,13 +105,12 @@ def hero_chart():
     g = load_geo("hero.json")
     P = g["P"]
     labels = [
-        ("map-water", "Gulf of Mexico", P["gulf"][0] - 70, P["gulf"][1], 38),
+        ("map-water map-gulf", "Gulf of Mexico", P["gulf"][0] - 70, P["gulf"][1], 38),
         ("map-water", "Sarasota Bay", P["bay"][0] - 40, P["bay"][1] - 10, 30, -38),
-        ("map-label on-water", "Longboat Key", P["longboat"][0] - 105, P["longboat"][1] + 8, 17, 49),
+        ("map-label on-water map-minor", "Longboat Key", P["longboat"][0] - 105, P["longboat"][1] + 8, 17, 49),
         ("map-label on-water", "Lido Key", P["lido"][0] - 128, P["lido"][1] + 30, 16),
         ("map-label", "Sarasota", P["sarasota"][0] + 46, P["sarasota"][1] + 54, 22),
-        ("map-label", "Osprey", P["osprey"][0] + 10, P["osprey"][1] + 10, 15),
-    ]
+            ]
     light = (P["sarasota"][0], P["sarasota"][1], "LONG RUN SYSTEMS", "Fl 4s, runs on its own")
     return chart_svg(g, labels, light=light, title_id="hero-chart",
                      desc="Chart of Sarasota Bay, Longboat Key, Lido Key and Siesta Key, with Long Run Systems marked as a light at Sarasota.")
@@ -123,7 +122,7 @@ def gp_chart():
         ("map-water", "Gulf of Mexico", 40, 860, 34),
         ("map-label on-water", "Siesta Key", P["siesta"][0] - 150, P["siesta"][1] + 10, 17, 56),
         ("map-label", "Gulf Gate", P["gulfgate"][0] + 30, P["gulfgate"][1] - 30, 17),
-        ("map-label", "Sarasota", P["sarasota"][0] + 30, P["sarasota"][1] + 90, 20),
+        ("map-label", "Sarasota", P["sarasota"][0] + 90, P["sarasota"][1] + 130, 20),
     ]
     pins = [(P["gulfgate"][0] - 20, P["gulfgate"][1] + 10), (P["sarasota"][0] + 60, P["sarasota"][1] + 120), (P["gulfgate"][0] + 140, P["gulfgate"][1] + 120)]
     return chart_svg(g, labels, pins=pins, title_id="gp-chart",
