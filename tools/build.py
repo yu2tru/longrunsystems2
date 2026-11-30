@@ -15,7 +15,7 @@ DEMO = "(941) 977-8411"
 DEMO_TEL = "+19419778411"
 EMAIL = "yusuf@longrunsystems.com"
 FORM = "https://formspree.io/f/meaelvea"
-VERSION = "1"
+VERSION = "2"
 
 NAV = [
     ("receptionist", "Receptionist"),
@@ -86,8 +86,8 @@ def chart_svg(geo, labels, light=None, pins=(), title_id="chart", desc=""):
         cls, txt, x, y, size = lab[:5]
         rot = f' transform="rotate({lab[5]} {x} {y})"' if len(lab) > 5 else ""
         parts.append(f'<text x="{x}" y="{y}" class="{cls}" font-size="{size}"{rot}>{e(txt)}</text>')
-    for (x, y) in pins:
-        parts.append(f'<g transform="translate({x} {y})"><path d="M0 0c-9-11-14-17-14-24a14 14 0 0 1 28 0c0 7-5 13-14 24Z" fill="#a3125f" stroke="#fff" stroke-width="2"/><circle cx="0" cy="-24" r="5" fill="#fff"/></g>')
+    for i, (x, y) in enumerate(pins):
+        parts.append(f'<g transform="translate({x} {y})"><path d="M0 0c-9-11-14-17-14-24a14 14 0 0 1 28 0c0 7-5 13-14 24Z" fill="{'#a3125f' if i == 0 else '#14181f'}" stroke="#fff" stroke-width="2"/><circle cx="0" cy="-24" r="5" fill="#fff"/></g>')
     if light:
         x, y, name, note = light
         parts.append(
@@ -96,7 +96,7 @@ def chart_svg(geo, labels, light=None, pins=(), title_id="chart", desc=""):
             '<path d="M0 0C4-12 14-30 30-44c4 8 2 20-8 30C14-6 6-2 0 0Z" fill="none" stroke="#a3125f" stroke-width="2"/>'
             '<circle r="7" fill="#14181f"/><circle r="3" fill="#fff"/>'
             f'<text x="-18" y="-30" text-anchor="end" class="map-light-label" font-size="25">{e(name)}</text>'
-            f'<text x="-18" y="-4" text-anchor="end" class="map-light-note" font-size="22">{e(note)}</text>'
+            f'<text x="-18" y="2" text-anchor="end" class="map-light-note" font-size="26">{e(note)}</text>'
             '</g>')
     parts.append('</svg>')
     return "".join(parts)
@@ -246,7 +246,7 @@ def faq_block(title_id, items, heading="Questions"):
     rows = "".join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in items)
     return f'''<section class="section" aria-labelledby="{title_id}">
   <div class="wrap split">
-    <div><h2 id="{title_id}">{e(heading)}</h2></div>
+    <div><h2 id="{title_id}">{e(heading)}</h2><p class="muted" style="margin-top:16px">Not answered here? Call <a class="text-link" href="tel:{PHONE_TEL}">{PHONE}</a>.</p></div>
     <div class="faq">{rows}</div>
   </div>
 </section>
@@ -291,7 +291,42 @@ def page_hero(h1, lede, cta_text, cta_href, visual, alt_html=""):
 </section>
 '''
 
+
+import re as _re
+
+def _hours_strip():
+    def row(label, on, note):
+        cells = "".join(f'<span class="{"on" if on(h) else ""}"></span>' for h in range(24))
+        return f'<div class="hrow"><span class="hlab">{label}</span><span class="hcells">{cells}</span><span class="hnote">{note}</span></div>'
+    return ('<figure class="hours" aria-label="Who answers the phone across a day: you during business hours, Starter in the hours you pick, Pro around the clock">'
+            '<div class="hscale" aria-hidden="true"><span></span><span>12a</span><span>6a</span><span>12p</span><span>6p</span><span></span></div>'
+            + row("You", lambda h: 8 <= h < 17, "8 to 5, when you're free")
+            + row("Starter", lambda h: not (8 <= h < 17), "the hours you pick")
+            + row("Pro", lambda h: True, "every hour")
+            + '<figcaption class="note">An example day. Starter covers whichever hours you choose.</figcaption></figure>')
+
+def _process(m):
+    fig, h2, rest = m.group(1), m.group(2), m.group(3)
+    extra = _hours_strip() if "24/7" in fig else ""
+    return f'<div class="wrap split"><div>{h2}</div><div>{rest}{extra}</div>'
+
+def _plans(m):
+    rows = []
+    for pm in _re.finditer(r'<div class="plan"[^>]*><h3>(.*?)</h3><p class="amount">(.*?)</p><p class="for">(.*?)</p>\s*(.*?)</div>(?=\s*(?:<div class="plan"|$))', m.group(1), _re.S):
+        name, amount, for_, tail = pm.groups()
+        amount = _re.sub(r'<small>(.*?)</small>', r' <small>\1</small>', amount)
+        rows.append(f'<tr><th scope="row">{name}</th><td class="price">{amount}</td><td class="terms"><p>{for_}</p>{tail}</td></tr>')
+    return ('<div class="table-scroll"><table class="tide tide--plans"><thead><tr><th scope="col">Plan</th><th scope="col">Price</th><th scope="col">What you get</th></tr></thead><tbody>'
+            + "".join(rows) + '</tbody></table></div>')
+
+def postprocess(html_):
+    html_ = _re.sub(r'<div class="wrap process">\s*<p class="figure">(.*?)</p>\s*<div>\s*(<h2.*?</h2>)(.*?)</div>', _process, html_, flags=_re.S)
+    html_ = _re.sub(r'<div class="plans"[^>]*>(.*?)</div>\s*(?=<p class="fine">|</div>\s*</div>\s*</section>|</div>\s*</section>)', _plans, html_, flags=_re.S)
+    html_ = html_.replace('style="margin-bottom:18px"', '')
+    return html_
+
 def write(path, content):
+    content = postprocess(content)
     full = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, "w") as f:
@@ -370,7 +405,7 @@ def listing(sample_label=True):
 </div>'''
 
 def clip(p):
-    return f'''<div class="clip"><div style="position:relative">{photo(p, "pressure-wash", [360, 640], 640, 1138, "A worker in a high-visibility jacket pressure washing wet paving stones", "Sample clip", "(min-width: 700px) 300px, 80vw")}<span class="clip-cap">Today's job, cut for Shorts</span></div></div>'''
+    return f'''<div class="clip"><div style="position:relative">{photo(p, "pressure-wash", [360, 640], 640, 1138, "A worker in a high-visibility jacket pressure washing wet paving stones", "Stand-in for your footage", "(min-width: 700px) 300px, 80vw")}</div></div>'''
 
 PLATFORMS = ["YouTube Shorts", "TikTok", "Instagram", "Facebook", "X"]
 def platform_list():
@@ -612,7 +647,7 @@ def receptionist():
 </div>'''
     alt = f'<p class="hero-alt" style="margin:0">or call it now: <a class="text-link tnum" href="tel:{DEMO_TEL}">{DEMO}</a></p>'
     body = f'''<main id="main">
-{page_hero("Every call. Every time.", "A missed call is a job that goes to whoever picks up next. This answers every one, at 2am, on Sundays, and while you're already on the phone.", "Try a call", f"tel:{DEMO_TEL}", phone_obj, "")}
+{page_hero("Every call. Every time.", "A missed call is a job that goes to whoever picks up next. This answers every one, at 2am, on Sundays, and while you're already on the phone.", f"Try a call: {DEMO}", f"tel:{DEMO_TEL}", phone_obj, "")}
 
 <section class="section" aria-labelledby="missed-title">
   <div class="wrap split">
@@ -997,9 +1032,9 @@ def automation():
 <section class="section" id="pricing" aria-labelledby="pricing-title">
   <div class="wrap split">
     <div><h2 id="pricing-title">Priced per task.</h2></div>
-    <div class="plans" style="--cols:1">
-      <div class="plan" style="padding-left:0"><h3>Custom automation</h3><p class="amount">Quoted after a short call</p><p class="for">Every task is different, so the price is too. You know the full cost before anything starts.</p>
-      <a class="btn" href="#contact">Describe the task {ARROW_DOWN}</a></div>
+    <div class="quote">
+      <h3>Custom automation</h3><p class="quote-price">Quoted after a short call</p><p>Every task is different, so the price is too. You know the full cost before anything starts.</p>
+      <a class="btn" href="#contact">Describe the task {ARROW_DOWN}</a>
     </div>
   </div>
 </section>
@@ -1100,13 +1135,9 @@ def lead_scraper():
 # ================================================================ PORTFOLIO
 def portfolio():
     p = "../"
-    demo = f'''<div class="phone" style="margin-bottom:var(--section)">
-  <div class="phone-screen" style="display:grid;align-content:center;gap:10px;text-align:center">
-    <p class="when">AI receptionist, live</p>
-    <p style="margin:0;font-size:1.5rem;font-weight:780;letter-spacing:-.02em">Blue Jay Mobile Detail</p>
-    <p class="muted small" style="margin:0 0 14px">Elliot answers</p>
-    <a class="btn" href="tel:{DEMO_TEL}" style="justify-self:center">{PHONE_ICON}<span class="tnum">{DEMO}</span></a>
-  </div>
+    demo = f'''<div class="phones" style="padding-bottom:var(--section)">
+  <a href="https://endurance-rea.yusufjax1.workers.dev/" target="_blank" rel="noopener" class="phone phone--shot"><img src="{p}assets/work/endurance-phone.webp" width="390" height="700" alt="The Endurance Real Estate Advisors site on a phone, a client site I built" fetchpriority="high"></a>
+  <a href="https://tutoring.yusufjax1.workers.dev/" target="_blank" rel="noopener" class="phone phone--shot"><img src="{p}assets/work/tutoring-phone.webp" width="390" height="700" alt="The Level Up Tutoring site on a phone, a concept site I built"></a>
 </div>'''
     body = f'''<main id="main">
 {page_hero("Portfolio.", "Everything here is running, not a mockup. Call the demo line and hear the receptionist for yourself, or look through sites I've built.", "Start a conversation", "#contact", demo)}
