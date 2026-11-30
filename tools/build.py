@@ -15,7 +15,7 @@ DEMO = "(941) 977-8411"
 DEMO_TEL = "+19419778411"
 EMAIL = "yusuf@longrunsystems.com"
 FORM = "https://formspree.io/f/meaelvea"
-VERSION = "2"
+VERSION = "3"
 
 NAV = [
     ("receptionist", "Receptionist"),
@@ -41,7 +41,7 @@ MENU_ICON = '<svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path
 # Legend symbols, drawn in one stroke: the chart's legend for what I build.
 def sym(kind):
     s = 'fill="none" stroke="#14181f" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"'
-    m = 'fill="#a3125f"'
+    m = 'fill="#4f86aa"'
     body = {
         "receptionist": f'<path d="M11 8.5 13.6 8l1.7 4.4-2.1 1.5a12.6 12.6 0 0 0 7 7l1.5-2.1 4.4 1.7-.5 2.6c-.2 1-1.1 1.8-2.2 1.7-8.3-.6-13.6-5.9-14.2-14.2-.1-1.1.7-2 1.7-2.2Z" {s}/><circle cx="27" cy="9" r="3" {m}/>',
         "websites": f'<rect x="5" y="8" width="26" height="20" {s}/><path d="M5 13h26" {s}/><circle cx="8.5" cy="10.5" r="1" fill="#14181f"/><path d="M10 18h10M10 22h14" {s}/><rect x="24" y="17" width="4" height="4" {m}/>',
@@ -120,7 +120,6 @@ def gp_chart():
     P = g["P"]
     labels = [
         ("map-water", "Gulf of Mexico", 40, 860, 34),
-        ("map-label on-water", "Siesta Key", P["siesta"][0] - 150, P["siesta"][1] + 10, 17, 56),
         ("map-label", "Gulf Gate", P["gulfgate"][0] + 30, P["gulfgate"][1] - 30, 17),
         ("map-label", "Sarasota", P["sarasota"][0] + 90, P["sarasota"][1] + 130, 20),
     ]
@@ -387,7 +386,7 @@ LEADS = [
 ]
 
 def lead_table():
-    rows = "".join(f'<tr><td>{e(n)}</td><td>{ph}</td><td>{r}</td><td>{f"<span class=flag>{f}</span>" if f else "<span class=muted>—</span>"}</td></tr>' for n, ph, r, f in LEADS)
+    rows = "".join(f'<tr><td>{e(n)}</td><td>{ph}</td><td>{r}</td><td>{(f"<span class=flag>{f}</span>" if f == "No website" else f"<span class=flag-ink>{f}</span>") if f else "<span class=muted>—</span>"}</td></tr>' for n, ph, r, f in LEADS)
     return f'''<p class="sample-tag">Sample data, made-up businesses</p>
 <div class="search-box">{SEARCH_ICON}<span>roofers in Venice, FL</span></div>
 <div class="table-scroll"><table class="leads"><caption class="sr-only">Sample Lead Scraper results</caption>
@@ -471,7 +470,7 @@ def home():
     <div class="hero-copy">
       <h1 id="hero-title">Never miss another customer.</h1>
       <p class="lede">AI receptionists, websites, and lead tools for local businesses.</p>
-      <div class="hero-actions">
+      <div class="hero-actions hero-panel">
         <a class="btn" href="#contact">Tell me what you need {ARROW_DOWN}</a>
         <p class="hero-alt" style="margin:0">or hear the receptionist: <a class="text-link tnum" href="tel:{DEMO_TEL}">{DEMO}</a></p>
       </div>
@@ -1143,12 +1142,9 @@ def portfolio():
 
 <section class="section ground-shoal" aria-labelledby="demo-title">
   <div class="wrap split">
+    <div><h2 id="demo-title">Blue Jay Mobile Detail</h2></div>
     <div>
-      <p class="kind" style="font-weight:700;color:var(--ink-2);margin-bottom:8px">AI receptionist, live</p>
-      <h2 id="demo-title">Blue Jay Mobile Detail</h2>
-    </div>
-    <div>
-      <p class="lede">Elliot answers the phone for a mobile detailing business. Ask about packages or book a detail, and he handles the call start to finish.</p>
+      <p class="lede">A live AI receptionist. Elliot answers the phone for a mobile detailing business. Ask about packages or book a detail, and he handles the call start to finish.</p>
       <div class="demo"><a class="demo-number" href="tel:{DEMO_TEL}" aria-label="Call the demo line at 941 977 8411"><span class="live" aria-hidden="true"></span>{DEMO}</a></div>
     </div>
   </div>

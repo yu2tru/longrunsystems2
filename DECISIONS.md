@@ -24,7 +24,7 @@ Built without the owner available, by request. Every call made along the way is 
 - **Type: Schibsted Grotesk** (OFL, self-hosted, variable 400 to 900) for everything set. **Spectral Italic** (OFL) only for water names and small chart notes, as on a real chart. Both free. Inter, the face on the live site, is on impeccable's overused-defaults list.
 - **No kickers, no numbered steps, no card grids.** Services sit in ruled legend rows, problems in ruled lists, plans in ruled columns. These follow the owner's standing bans.
 - **Square corners and neatline frames.** These are chart conventions. Rounded corners appear only on depicted objects: the phone, chat bubbles, and the listing's pills.
-- **Shadows only on objects that sit on top of something** (the phone, the profile listing, the magenta button). All shadows are offset and blurred. There are no glows.
+- **No shadows at all, and no glows.** Depth comes from neatline frames, the way a chart shows it. The critique read the soft button and phone shadows as glows, so they were removed.
 - **Header is not sticky.** Nothing covers content on a phone, and the hero holds the single action.
 - **Kept the owner's logo mark** (the icon from the live site). The black tile carries it on a white header.
 
@@ -62,3 +62,19 @@ Built without the owner available, by request. Every call made along the way is 
 - **`tools/build.py` generates every page from shared parts.** One header, one footer and one form across 10 pages, with no build step on the host. To edit copy, change the file and run `python3 tools/build.py`, then commit the output.
 - **The old repo files are deleted:** `script.js`, `showcase.js`, `gallery.js`, `gallery.css`, `styles.css`, `index.html`, `favicon.svg`. The redesign replaces them, and the brief asked for a build from scratch.
 - **DESIGN.md is rewritten for the new world, and PRODUCT.md's facts are updated to match the live site.** Both are files later agents load. Left stale, they would steer the next edit back to the old look and the old prices.
+
+## Critique round (impeccable critique: design review + detector, run as two isolated agents; then the finish review)
+- **Service-page pricing is now a tide table, not tier columns.** Three priced columns with checkmarks read as a SaaS template.
+- **The giant-number bands (24/7, 7 days, 40×, 20) are gone.** They were the stat-hero cliché. The receptionist page instead got a 24-hour coverage strip: you during business hours, Starter in the hours you pick, Pro every hour. It shows the plans in the chart's own language.
+- **Features render as definition rows, not a 2x2 grid.**
+- **Magenta is limited to actions and one live signal.** Platform "Posted" marks, checkmarks, legend symbols, the extra map pins and the "Few reviews" flag are now ink or contour blue. Only "No website" flags stay magenta, because that is the flag the product exists to find.
+- **The home hero action sits in one calm neatline panel.** This is a raise the direction contract promised and the first build missed.
+- **The portfolio hero shows the two real sites on phones.** The almost-empty demo phone was there before, and it added a second magenta button to the first screen.
+- **"Try a call" now shows the number on the button.** On a desktop, a bare tel: link gives no clue what it dials.
+- **Chart lettering is knocked out of the linework** (paint-order stroke halos), the way real charts do it. Labels are larger on phones, and labels that collided are dropped there.
+- **The footer focus ring is white.** Magenta on the ink footer was only 2.4:1.
+- **Websites still leads with Endurance, a New York commercial real estate brokerage.** It is the one real client site, which makes it stronger proof than a concept site, even though it isn't local.
+- **Lead Scraper has no buy button.** The live site sends buyers to the contact form and has no checkout to link to, and inventing one would be a fake capability.
+- **About uses a Sarasota Bay photo, not a face.** No photo of the owner exists, and a stock person would misrepresent him. The decision to swap in a real photo is flagged for the owner.
+- **Hero lede kept word for word** ("AI receptionists, websites, and lead tools for local businesses."), even though it leaves out Google and marketing. Facts and wording stay as the owner wrote them.
+- **Detector findings judged false positives:** design-system-* (they compared against the old DESIGN.md), cramped-padding on ruled lists and on the hero rule (rules by design), and "aphoristic cadence" (it flagged the owner's own live copy).
