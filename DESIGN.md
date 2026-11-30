@@ -78,6 +78,11 @@ components:
     textColor: "{colors.deep-water}"
     rounded: "{rounded.none}"
     padding: "8px 14px"
+  hero-panel:
+    backgroundColor: "{colors.deep-water}"
+    textColor: "{colors.chart-ink}"
+    rounded: "{rounded.none}"
+    padding: "14px"
   input-text:
     backgroundColor: "{colors.deep-water}"
     textColor: "{colors.chart-ink}"
@@ -120,10 +125,10 @@ The system rejects the dark "AI company" hero and the cream-and-serif studio loo
 A printed-chart palette: one ink, two region tints, a contour blue, and a single aid-to-navigation magenta.
 
 ### Primary
-- **Aid Magenta** (`aid-magenta`): primary buttons, the header contact button, the magenta underline on text links and legend service links, the active-page nav underline, focus rings, text selection, the flashing studio light, live dots (demo number, missed calls, call events) and lead-table flags. **Aid Magenta Dark** (`aid-magenta-dark`) is its hover and pressed state.
+- **Aid Magenta** (`aid-magenta`): primary buttons, the header contact button, the magenta underline on text links and legend service links, the active-page nav underline, focus rings, text selection, the flashing studio light, live dots (demo number, missed calls, call events) and the single actionable lead-table flag. **Aid Magenta Dark** (`aid-magenta-dark`) is its hover and pressed state.
 
 ### Secondary
-- **Contour Blue** (`contour`): drawn lines on the charts (depth contours) and the automated rows of the receptionist coverage strip.
+- **Contour Blue** (`contour`): drawn lines on the charts (depth contours), the one accent mark inside each legend symbol, and the automated rows of the receptionist coverage strip.
 - **Water Ink** (`water-ink`): Spectral italic chart notes and water names, and the pill labels on the sample business listing.
 
 ### Neutral
@@ -165,20 +170,20 @@ A printed-chart palette: one ink, two region tints, a contour blue, and a single
 
 A centered sheet, max 1240px plus a fluid gutter (`clamp(16px, 4vw, 48px)`). Sections pad vertically at `clamp(64px, 9vw, 128px)` and alternate white, shoal and land grounds at full bleed. The header is a slim 60px bar closed by a 1px ink rule; below 1120px the nav collapses behind a square outlined Menu button into a ruled vertical list.
 
-The working grid is an asymmetric split: one column on phones, then about 4:7 (sticky heading left, content right) from 960px, with even and 7:5 variants. The home hero sets copy left and a framed chart right from 900px, the chart bleeding into the section's bottom rule; on phones the chart drops below and is cropped into the fold.
+The working grid is an asymmetric split: one column on phones, then about 4:7 (sticky heading left, content right) from 960px, with even and 7:5 variants. The home hero sets copy left and a framed chart right from 900px; there the chart frame is closed by its own bottom neatline and stands clear of the section's bottom rule (`clamp(40px, 5vw, 72px)` below it). On phones the chart drops below the copy, open-bottomed, bleeding into the section rule and cropped into the fold. The hero's action sits in one calm panel under the lede (see Components).
 
 Lists, prices, features, FAQs and platforms all share one row grammar: a 2px ink rule on top, 1px rules between rows, about 20px of vertical padding per row. Every grid defaults to `minmax(0, 1fr)` so wide content scrolls inside its container (tables, the sample spreadsheet) instead of widening the page.
 
 ## Elevation & Depth
 
-Flat. The studio's own surfaces carry no blur shadow at any state. Depth comes from framing: a 2px ink border with a 6 to 7px white mat and a 1px inner neatline, and from overlap (the sample listing over the map, the about photo lifted into the section above).
+Flat. The studio's own surfaces carry no shadow of any kind at any state, buttons included: they are flat fills. Depth comes from framing: a 2px ink border with a 6 to 7px white mat and a 1px inner neatline, and from overlap (the sample listing over the map, the about photo lifted into the section above).
 
 ### Named Rules
 **The Neatline Rule.** If something needs to stand off the page, frame it with a neatline; never lift it with a shadow or a glow.
 
 ## Shapes
 
-Square corners for everything the studio draws: buttons, inputs, frames, tables, chips, the menu button. Line weight carries hierarchy: 2px ink for frames and the top of a ruled list, 1.5px for inputs and the menu button, 1px ink for inner neatlines and table heads, hairline for row dividers. Bullets are drawn marks (a rotated ink check, a magenta diamond flag, a magenta dot for live), never glyphs.
+Square corners for everything the studio draws: buttons, inputs, frames, tables, chips, the menu button. Line weight carries hierarchy: 2px ink for frames and the top of a ruled list, 1.5px for inputs and the menu button, 1px ink for inner neatlines and table heads, hairline for row dividers. Bullets are drawn marks (a rotated ink check, a diamond flag, a magenta dot for live), never glyphs.
 
 Rounded corners appear only inside depictions of someone else's interface: the phone object and its screenshots, chat bubbles in the sample call, search and listing pills. They show the customer's world; they do not leak into the studio's own chrome.
 
@@ -187,12 +192,13 @@ Rounded corners appear only inside depictions of someone else's interface: the p
 ### Buttons
 - **Shape:** square (0px).
 - **Primary:** aid magenta with white 720-weight text at 1.0625rem, 14px 24px padding, 52px minimum height, optional 18px inline arrow icon. One per view as the main action.
+- **Flat:** a plain fill with no shadow, border or offset at rest, hover or press.
 - **Hover / Focus:** background darkens to aid magenta dark over 0.2s; pressed nudges down 1px; focus is a 3px magenta outline at 3px offset.
 - **Text link:** ink text, 680 weight, 2px magenta underline; turns magenta on hover. Used for the demo line beside the primary button.
 - **Arrow link:** 700 weight, 2px ink bottom border with a 16px arrow that slides 3px on hover; border and text turn magenta.
 
 ### Chips (labels)
-- **Style:** sample and stock labels are 0.6875rem, 700, uppercase, 0.06em tracking, ink on white with a 1px border, square. They exist to label demo content honestly ("Sample call", "Stock photo"), not to introduce sections.
+- **Style:** sample and stock labels are 0.6875rem, 700, uppercase, 0.06em tracking, ink on white with a 1px border, square. They exist to label demo content honestly ("Sample call", "Stock photo"), not to introduce sections. Pinned to a sample object's top-right corner on wider screens; at 640px and below the label drops into the flow above the object's title so it never crowds the name.
 
 ### Cards / Containers
 - **Corner Style:** square.
@@ -211,14 +217,20 @@ Rounded corners appear only inside depictions of someone else's interface: the p
 - **Mobile (under 1120px):** a square, 1.5px-outlined Menu button (44px tall) opens a full-width panel of 1.125rem links separated by hairlines, with the contact button below.
 - **Footer:** chart-ink ground, white links, two-column link list, coordinates in Spectral italic.
 
+### Hero Action Panel
+The one calm panel that carries the home hero's action: a white field with a 1px ink border and 14px padding (12px and full width at 640px and below), holding the primary button and the demo-line text link side by side. One per page, in the hero only; it holds an action, never copy.
+
 ### Chart Frame (signature)
-A double-neatline frame (2px outer, 1px inner, 7px mat) around an inline SVG chart drawn from real land data: shoal and land fields, contour-blue depth lines, uppercase spaced place names in ink with a halo of the ground color, water names in Spectral italic water ink, lat/long ticks, and the studio light in magenta flashing one short pulse every 4s (off under reduced motion). A square title cartouche sits bottom right: an uppercase label name over a Spectral italic note.
+A double-neatline frame (2px outer, 1px inner, 7px mat) around an inline SVG chart drawn from real land data: shoal and land fields, contour-blue depth lines, uppercase spaced place names in ink, water names in Spectral italic water ink, lat/long ticks, and the studio light in magenta flashing one short pulse every 4s (off under reduced motion). All chart lettering is knocked out of the drawing with a halo: an 11px round-joined stroke in the ground color painted under the fill (`paint-order: stroke`), white on water and land buff on land. A square title cartouche sits bottom right: an uppercase label name over a Spectral italic note. On phones the lettering is set larger and minor labels drop out.
 
 ### Legend Rows (signature)
-Services listed as identical rows: a 36 to 44px drawn chart symbol, the customer's problem at title size, and the service name as a magenta-underlined link with an arrow, pinned right from 760px. A 2px ink rule tops the list.
+Services listed as identical rows: a 36 to 44px drawn chart symbol (1.75px round-joined ink strokes with one contour-blue accent mark, never magenta), the customer's problem at title size, and the service name as a magenta-underlined link with an arrow, pinned right from 760px. A 2px ink rule tops the list.
 
 ### Tide Table (signature)
 Prices in a ruled table: uppercase label heads over a 2px ink rule, group rows under a 1px ink rule, the price in 800 weight, terms in slate. Under 700px each row restacks into a two-column grid with terms below.
+
+### Lead Table Flags
+Inside the sample lead table, one flag type is the lead to act on and takes aid magenta: a solid 8px magenta diamond and 720-weight magenta text. Every other flag is ink: a 1.5px ink outline diamond and 700-weight ink text. Empty cells show a slate dash.
 
 ### Leader-Line Callouts
 From 1100px, notes beside a sample transcript attach to it with a 30px ink leader line ending in a 7px ink dot, the way a chart labels a feature.
@@ -232,11 +244,12 @@ From 1100px, notes beside a sample transcript attach to it with a 30px ink leade
 - **Do** keep magenta (#a3125f) for actions, focus and live signals only.
 - **Do** use Spectral italic for water names, captions and chart notes, and Schibsted Grotesk for everything else.
 - **Do** label demo content honestly with a square sample or stock label.
+- **Do** knock chart lettering out with a stroke halo in the ground it sits on.
 
 ### Don't:
-- **Don't** use glows, blur shadows, background textures, or numbered step sections.
-- **Don't** set text inside boxed cards or card grids; use ruled rows.
+- **Don't** use glows, shadows of any kind (buttons included), background textures, or numbered step sections.
+- **Don't** set the studio's copy inside boxed cards or card grids; use ruled rows. Borders belong to neatline frames, depicted sample objects and the hero's one action panel.
 - **Don't** round the corners of the studio's own buttons, inputs, frames or tables. Rounding belongs only to depicted third-party UI.
 - **Don't** set uppercase labels above headlines as section introductions.
 - **Don't** use a dark hero or a cream-and-serif page.
-- **Don't** add a second accent color or use magenta as decoration.
+- **Don't** add a second accent color or use magenta as decoration; legend symbols and secondary flags stay ink and contour blue.

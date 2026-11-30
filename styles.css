@@ -492,8 +492,8 @@ h3 { font-size: var(--step-1); font-weight: 720; letter-spacing: -0.015em; line-
 .footer-base { margin-top: 40px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.2); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; color: #b8c0cb; font-size: 0.875rem; }
 .footer-base .coords { font-family: var(--note); font-style: italic; }
 .chart svg text { paint-order: stroke; stroke: #ffffff; stroke-width: 11px; stroke-linejoin: round; }
-.map-label { stroke: #f3e4a8; }
-.map-label.on-water { stroke: #ffffff; }
+.chart svg text.map-label { stroke: var(--land); }
+.chart svg text.map-label.on-water { stroke: #ffffff; }
 .phones { display: flex; justify-content: center; align-items: flex-start; gap: clamp(14px, 3vw, 32px); }
 .phone--shot { display: block; width: min(240px, 46%); padding: 10px; border-radius: 30px; }
 .phone--shot img { border-radius: 21px; width: 100%; height: auto; }
